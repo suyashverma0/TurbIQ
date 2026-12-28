@@ -1,0 +1,9 @@
+stages:
+  data_inspection:
+    cmd: python -m src.components.data_ingestion
+    deps:
+      - data/raw/CMAPSSData
+      - config/schema.yaml
+      - src/components/data_ingestion.py
+    outs:
+      - artifacts/reports/dataset_inspection.json

@@ -1,0 +1,17 @@
+# MongoDB Atlas Configuration (Credentials must be provided via environment variables)
+
+mongodb:
+  uri_env_var: MONGO_URI
+  database_name_env_var: MONGO_DATABASE
+  default_database_name: nasa_predictive_maintenance
+  free_tier_limit_mb: 512.0
+  collections:
+    engine_readings: engine_readings
+    engine_metadata: engine_metadata
+    test_rul_labels: test_rul_labels
+    prediction_history: prediction_history
+  ingestion:
+    batch_size: 1000
+    server_selection_timeout_ms: 5000
+    connect_timeout_ms: 5000
+    socket_timeout_ms: 20000

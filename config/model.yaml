@@ -1,0 +1,61 @@
+# Model & Training Configuration
+
+data_split:
+  validation_size: 0.2
+  random_state: 42
+  split_strategy: engine_wise  # Prevents data leakage across engine units
+
+rul:
+  cap_rul: false  # Explicit flag; set true only when piece-wise linear RUL capping is intended
+  max_rul_cap: 125
+
+feature_engineering:
+  rolling_windows:
+    - 5
+    - 10
+  drop_constant_columns: true
+
+models:
+  linear_regression:
+    enabled: true
+    params: {}
+
+  random_forest:
+    enabled: true
+    params:
+      n_estimators: 200
+      max_depth: 12
+      min_samples_split: 5
+      random_state: 42
+      n_jobs: -1
+
+  xgboost:
+    enabled: true
+    params:
+      n_estimators: 300
+      max_depth: 6
+      learning_rate: 0.05
+      subsample: 0.8
+      colsample_bytree: 0.8
+      random_state: 42
+      n_jobs: -1
+
+  lstm:
+    enabled: true
+    sequence_length: 30
+    params:
+      hidden_size: 64
+      num_layers: 2
+      dropout: 0.2
+      batch_size: 64
+      epochs: 30
+      learning_rate: 0.001
+      random_state: 42
+
+evaluation:
+  metrics:
+    - mae
+    - rmse
+    - r2
+    - nasa_score
+  primary_metric: rmse

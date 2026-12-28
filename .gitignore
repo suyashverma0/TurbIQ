@@ -1,0 +1,66 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Logs
+logs/*
+!logs/.gitkeep
+
+# Data (versioned via DVC, not Git)
+data/raw/*
+!data/raw/CMAPSSData.dvc
+!data/raw/.gitignore
+!data/raw/CMAPSSData/
+data/raw/CMAPSSData/*
+!data/raw/CMAPSSData/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.zip
+
+# Artifacts & MLflow
+artifacts/models/*
+!artifacts/models/.gitkeep
+artifacts/preprocessing/*
+!artifacts/preprocessing/.gitkeep
+artifacts/reports/*
+!artifacts/reports/.gitkeep
+artifacts/predictions/*
+!artifacts/predictions/.gitkeep
+mlruns/
+mlartifacts/
+
+# DVC local cache & temp
+.dvc/tmp/
+.dvc/cache/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local DVC remote storage
+.dvc_remote/

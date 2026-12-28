@@ -1,0 +1,23 @@
+schema: '2.0'
+stages:
+  data_inspection:
+    cmd: python -m src.components.data_ingestion
+    deps:
+    - path: config/schema.yaml
+      hash: md5
+      md5: e4760c64b28c7ed0433db11c1433b70c
+      size: 993
+    - path: data/raw/CMAPSSData
+      hash: md5
+      md5: b41a0bb27a21ededd233b856e1217188.dir
+      size: 45349906
+      nfiles: 15
+    - path: src/components/data_ingestion.py
+      hash: md5
+      md5: 6e2c8fb04f26697749b07d599be109f4
+      size: 5663
+    outs:
+    - path: artifacts/reports/dataset_inspection.json
+      hash: md5
+      md5: ffd03cc97b84d532926ef6b81e61676c
+      size: 1807
