@@ -395,3 +395,14 @@ class EngineDataRepository:
                 self.client.get_collection(self.collections_cfg["test_rul_labels"]).count_documents(query)
             ),
         }
+
+    def save_prediction_history(self, record: Dict[str, Any]) -> None:
+        """Persist a prediction record to the prediction_history collection."""
+        collection = self.client.get_collection(self.collections_cfg["prediction_history"])
+        collection.insert_one(dict(record))
+
+    def fetch_prediction_history(self, limit: int = 20) -> List[Dict[str, Any]]:
+        """Return recent prediction_history records sorted newest-first."""
+        collection = self.client.get_collection(self.collections_cfg["prediction_history"])
+        cursor = collection.find({}, {"_id": 0}).sort([("timestamp_utc", -1)]).limit(int(limit))
+        return list(cursor)

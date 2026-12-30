@@ -20,3 +20,39 @@ def read_yaml(file_path: Path) -> Dict[str, Any]:
         return content
     except Exception as exc:
         raise PredictiveMaintenanceException(exc) from exc
+
+import json
+import pickle
+
+
+def write_json(file_path: Path, data: Dict[str, Any]) -> Path:
+    """Write a dictionary to a formatted JSON file."""
+    try:
+        file_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(file_path, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+        return file_path
+    except Exception as exc:
+        raise PredictiveMaintenanceException(exc) from exc
+
+
+def save_object(file_path: Path, obj: Any) -> Path:
+    """Serialize a Python object to disk using pickle."""
+    try:
+        file_path.parent.mkdir(parents=True, exist_ok=True)
+        with open(file_path, "wb") as f:
+            pickle.dump(obj, f)
+        return file_path
+    except Exception as exc:
+        raise PredictiveMaintenanceException(exc) from exc
+
+
+def load_object(file_path: Path) -> Any:
+    """Load a serialized Python object from disk."""
+    try:
+        if not file_path.is_file():
+            raise FileNotFoundError(f"Serialized object not found: {file_path}")
+        with open(file_path, "rb") as f:
+            return pickle.load(f)
+    except Exception as exc:
+        raise PredictiveMaintenanceException(exc) from exc

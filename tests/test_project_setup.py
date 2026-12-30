@@ -85,8 +85,9 @@ def test_schema_has_26_columns() -> None:
 
 def test_mongodb_placeholder_does_not_connect(monkeypatch) -> None:
     """Verify MongoDBClient placeholder initializes safely without credentials."""
+    monkeypatch.delenv("MONGO_URI", raising=False)
     monkeypatch.delenv("MONGODB_URI", raising=False)
-    client = MongoDBClient()
+    client = MongoDBClient(load_env=False)
     assert client.is_configured is False
     assert client.database_name == "nasa_predictive_maintenance"
     repo = EngineDataRepository(client=client)

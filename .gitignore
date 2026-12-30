@@ -64,3 +64,7 @@ Thumbs.db
 
 # Local DVC remote storage
 .dvc_remote/
+
+# MLflow SQLite backend
+mlflow.db
+mlflow.db-*

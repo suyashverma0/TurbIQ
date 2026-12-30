@@ -39,8 +39,10 @@ class MongoDBClient:
         database_name: Optional[str] = None,
         config_path: Path = DATABASE_CONFIG_PATH,
         client_factory: Optional[Callable[..., Any]] = None,
+        load_env: bool = True,
     ) -> None:
-        _load_dotenv_if_available()
+        if load_env:
+            _load_dotenv_if_available()
         self.config: Dict[str, Any] = read_yaml(config_path)["mongodb"]
         self.database_name: str = (
             database_name
